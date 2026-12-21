@@ -34,8 +34,8 @@ DLRTap    = "input/Templates/DLRTap_Module.L5X"
 data = [
 	{ name="Switch_MCP",	type="Switch",	ParentModule="Local",	Address="10.200.25.10" },
 	{ name="PLC_MCP",	type="IB-E03B_A",	ParentModule="Local",	Address="10.200.25.11" },
-	{ name="SIO_MCP",	type="PIO",	ParentModule="Local",	Address="10.200.25.12" },
-	{ name="HMI",	type="None",	Address="10.200.25.13" },
+	{ name="HMI",	type="None",	Address="10.200.25.12" },
+	{ name="SIO_MCP",	type="PIO",	ParentModule="Local",	Address="10.200.25.13" },
 	{ name="ELR4024",	type="ELR",	ParentModule="Local",	Address="10.200.25.14" },
 	{ name="ELR4028",	type="ELR",	ParentModule="Local",	Address="10.200.25.15" },
 	{ name="SIO_Master6500",	type="GLMaster",	ParentModule="Local",	Address="10.200.25.16" },
