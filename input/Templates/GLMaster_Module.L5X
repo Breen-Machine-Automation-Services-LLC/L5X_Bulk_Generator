@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="SIO_7000GL" TargetType="Module" ContainsContext="true" ExportDate="Wed Jun 10 14:39:19 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
-<Controller Use="Context" Name="Wolf_HybridMainLine">
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="SIO_Master6500" TargetType="Module" ContainsContext="true" ExportDate="Tue Dec 22 12:02:49 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Hybrid_Main_Line">
 <Modules Use="Context">
-<Module Use="Target" Name="SIO_7000GL" CatalogNumber="432ES-IG3/A" Vendor="1" ProductType="165" ProductCode="1" Major="1" Minor="1" ParentModule="Local" ParentModPortId="2" Inhibited="false"
+<Module Use="Target" Name="SIO_Master6500" CatalogNumber="432ES-IG3/A" Vendor="1" ProductType="165" ProductCode="1" Major="3" Minor="1" ParentModule="Local" ParentModPortId="2" Inhibited="false"
  MajorFault="false" SafetyNetwork="16#0000_4da7_033f_4304" SafetyEnabled="true" AutoDiagsEnabled="true">
 <EKey State="CompatibleModule"/>
 <Ports>
-<Port Id="2" Address="192.168.1.8" Type="Ethernet" Upstream="true"/>
+<Port Id="2" Address="10.200.25.16" Type="Ethernet" Upstream="true"/>
 <Port Id="3" Type="GuardLink" Upstream="false">
 <Bus/>
 </Port>
@@ -20,7 +20,7 @@
 <Communications>
 <SafetyScript Size="69">
 <Data Format="L5K">
-<![CDATA[[65,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,49,0,0,0,0,0,0,0,0,3,0,0,0,35,0,0,0,0,0,0,28,0,0,0,73,4,0,0,-112,57,42,-124,2,-71,-38,4,-89,77,0,0,0,0,0,0,0
+<![CDATA[[65,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,49,0,0,0,0,0,0,0,0,3,0,0,0,35,0,0,0,0,0,0,28,0,0,0,73,4,0,0,-112,57,42,-124,22,-19,99,3,111,78,0,0,0,0,0,0,0
 		,0,0,0,0,0,0,0,0]]]>
 </Data>
 </SafetyScript>
@@ -118,10 +118,1017 @@
 </Data>
 </InputTag>
 </Connection>
+<Connection Name="SafetyOutput" RPI="20000" Type="SafetyOutputDataDriven" OutputSize="12" EventID="0" ProgrammaticallySendEventTrigger="false" TimeoutMultiplier="2" NetworkDelayMultiplier="200" ReactionTimeLimit="60" MaxObservedNetworkDelay="0" Priority="High"
+ InputConnectionType="Unicast" InputProductionTrigger="Application" ConnectionPath="20 04 25 00 49 04 20 04 25 00 44 80 20 04 24 c7" OutputTagSuffix="O">
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[[0,0],[0,0],[0,0]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GL3:O:0">
+<StructureMember Name="Ch0" DataType="CHANNEL_GL:O:0">
+<DataValueMember Name="LockUnlockEn" DataType="BOOL" Value="0"/>
+</StructureMember>
+<StructureMember Name="Ch1" DataType="CHANNEL_GL:O:0">
+<DataValueMember Name="LockUnlockEn" DataType="BOOL" Value="0"/>
+</StructureMember>
+<StructureMember Name="Ch2" DataType="CHANNEL_GL:O:0">
+<DataValueMember Name="LockUnlockEn" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
 </Connections>
 </Communications>
 <ExtendedProperties>
-<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>432ES-IG3</CatNum><ConfigID>16777316</ConfigID><ADDAVersion>1</ADDAVersion></public>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>432ES-IG3</CatNum><ConfigID>16777317</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4220" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="0" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4180" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="1" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4160" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="2" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4140" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="3" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4120" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="4" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4000" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="3" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="5" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="1"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="1"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4601" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="0" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4581" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="1" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4561" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="2" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4510" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="3" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4460" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="4" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4410" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="5" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4380" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="6" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4350" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="7" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="1"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4321" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="8" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="1"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4301" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="9" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="1"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
+</ExtendedProperties>
+</Module>
+<Module Name="SI_4281" CatalogNumber="440S-MF5D/A" Vendor="1" ProductType="166" ProductCode="1" Major="1" Minor="1" ParentModule="SIO_Master6500" ParentModPortId="4" Inhibited="false" MajorFault="false"
+ SafetyEnabled="false" AutoDiagsEnabled="true">
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="10" Type="GuardLink" Upstream="true"/>
+</Ports>
+<Communications>
+<ConfigData ConfigSize="0">
+<Data Format="L5K">
+<![CDATA[[4,191]]]>
+</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Data" RPI="100000" Type="StandardDataDriven" OutputSize="4" InputSize="16" EventID="0" ProgrammaticallySendEventTrigger="false" Priority="Scheduled" InputConnectionType="Unicast" InputProductionTrigger="Cyclic" ConnectionPath="20 04 24 bf 2d 00 24 80 2d 00 30 04"
+ InputTagSuffix="I" OutputTagSuffix="O">
+<InputTag ExternalAccess="Read/Write">
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLTap:I:0">
+<DataValueMember Name="RunMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="1"/>
+<DataValueMember Name="DiagnosticActive" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiagnosticSequenceCount" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Pt" DataType="CHANNEL_DI:I:0">
+<DataValueMember Name="Data" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Fault" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Uncertain" DataType="BOOL" Value="0"/>
+</StructureMember>
+<DataValueMember Name="DataAux" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DataB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InternalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ShortCircuit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GuardLinkSignalFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="HSystemPowerWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DiscrepancyFault" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="AB:5000_GLClient_Node:O:0">
+<DataValueMember Name="Lock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Unlock" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ResetDevice" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties>
+<public><Vendor>Rockwell Automation/Allen-Bradley</Vendor><CatNum>440S-MF5D</CatNum><ConfigID>100</ConfigID><ADDAVersion>1</ADDAVersion></public>
 </ExtendedProperties>
 </Module>
 </Modules>

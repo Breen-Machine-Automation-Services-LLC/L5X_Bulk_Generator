@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="_XXXXXIOL" TargetType="Module" ContainsContext="true" ExportDate="Thu Nov 05 15:49:20 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
-<Controller Use="Context" Name="Bench">
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="_10000IOL" TargetType="Module" ContainsContext="true" ExportDate="Tue Dec 22 12:02:59 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Hybrid_Main_Line">
 <Modules Use="Context">
-<Module Use="Target" Name="_XXXXXIOL" CatalogNumber="BNI00L3" Vendor="43" ProductType="43" ProductCode="21778" Major="1" Minor="4" ParentModule="Local" ParentModPortId="3" Inhibited="false"
+<Module Use="Target" Name="_10000IOL" CatalogNumber="BNI00L3" Vendor="43" ProductType="43" ProductCode="21778" Major="1" Minor="3" ParentModule="Local" ParentModPortId="2" Inhibited="false"
  MajorFault="false" SafetyEnabled="false">
 <EKey State="CompatibleModule"/>
 <Ports>
-<Port Id="2" Address="192.168.1.111" Type="Ethernet" Upstream="true"/>
+<Port Id="2" Address="10.200.25.30" Type="Ethernet" Upstream="true"/>
 </Ports>
 <Communications>
 <ConfigTag ConfigSize="58" ExternalAccess="Read/Write">
@@ -115,7 +115,7 @@
 <InputTag ExternalAccess="Read/Write">
 <Data Format="Decorated">
 <Structure DataType="_002B:BNI00L3_60531A4C:I:0">
-<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="1"/>
 <ArrayMember Name="Data" DataType="SINT" Dimensions="392" Radix="Decimal">
 <Element Index="[0]" Value="0"/>
 <Element Index="[1]" Value="0"/>
