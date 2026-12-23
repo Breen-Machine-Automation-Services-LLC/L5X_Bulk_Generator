@@ -1,18 +1,19 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="IBXXXX" TargetType="Module" ContainsContext="true" ExportDate="Fri Jun 05 12:15:21 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
-<Controller Use="Context" Name="SZG_FAT34">
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="34.03" TargetName="IB4130" TargetType="Module" ContainsContext="true" ExportDate="Wed Dec 23 12:48:15 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Hybrid_Main_Line">
 <Modules Use="Context">
-<Module Use="Target" Name="IBXXXX" CatalogNumber="IB-E03B/A" Vendor="533" ProductType="43" ProductCode="1713" Major="1" Minor="1" ParentModule="Local" ParentModPortId="2" Inhibited="false"
- MajorFault="false">
+<Module Use="Target" Name="IB4130" CatalogNumber="IB-E03B/A" Vendor="533" ProductType="43" ProductCode="1713" Major="1" Minor="1" ParentModule="DLR4000" ParentModPortId="2" Inhibited="false"
+ MajorFault="false" AutoDiagsEnabled="true">
 <EKey State="CompatibleModule"/>
 <Ports>
-<Port Id="1" Address="192.168.1.100" Type="Ethernet" Upstream="true"/>
+<Port Id="1" Address="192.168.1.113" Type="Ethernet" Upstream="true"/>
 </Ports>
 <Communications>
 <ConfigTag ConfigSize="128" ExternalAccess="Read/Write">
 <Data Format="L5K">
-<![CDATA[[132,102,1,0,1,0,2,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,10,10,10,10,16,16,10,9,10,9,0,5054,3791
-		,2527,1263,5054,3791,2527,1263,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]]]>
+<![CDATA[[132,102,1,0,3,0,2,0,0,0,3,1,2,0,0,0,10,10,10,10,10,10,10,10,2,2,2,2,2,2,2,2,10,10,10,10,10,10,10,10,2,2,2,2,2,2,2,2,1,1,10,10,10,10,16,16
+		,10,9,10,9,0,2323,2904,3485,4066,2323,2904,3485,4066,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		,0,0,0,0,0,0,0,0]]]]>
 </Data>
 <Data Format="Decorated">
 <Structure DataType="ID:IBE03B:C:0">
@@ -23,52 +24,52 @@
 <DataValueMember Name="SensorAlarmSa" DataType="BOOL" Value="0"/>
 <DataValueMember Name="SensorSettingSb" DataType="BOOL" Value="0"/>
 <DataValueMember Name="SensorAlarmSb" DataType="BOOL" Value="0"/>
-<DataValueMember Name="MotorType_Motor_A" DataType="SINT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="MotorType_Motor_A" DataType="SINT" Radix="Decimal" Value="3"/>
 <DataValueMember Name="Direction_Motor_A" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Complementary_Motor_A" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Gearing_MotorA" DataType="SINT" Radix="Decimal" Value="2"/>
 <DataValueMember Name="Mechanical_Brake_Motor_A" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Brake_Motor_A" DataType="SINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Motor_Port_Setting_Motor_A" DataType="BOOL" Value="0"/>
-<DataValueMember Name="MotorType_Motor_B" DataType="SINT" Radix="Decimal" Value="1"/>
-<DataValueMember Name="Direction_Motor_B" DataType="BOOL" Value="0"/>
+<DataValueMember Name="MotorType_Motor_B" DataType="SINT" Radix="Decimal" Value="3"/>
+<DataValueMember Name="Direction_Motor_B" DataType="BOOL" Value="1"/>
 <DataValueMember Name="Complementary_Motor_B" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Gearing_MotorB" DataType="SINT" Radix="Decimal" Value="2"/>
 <DataValueMember Name="Mechanical_Brake_Motor_B" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Brake_Motor_B" DataType="SINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Motor_Port_Setting_Motor_B" DataType="BOOL" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Accel_Time_CW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Decel_Time_CW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed1" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed2" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed3" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_A_Speed4" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Accel_Time_CW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Accel_Time_CCW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Decel_Time_CW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed1" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed2" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed3" DataType="SINT" Radix="Decimal" Value="2"/>
+<DataValueMember Name="Decel_Time_CCW_Roller_B_Speed4" DataType="SINT" Radix="Decimal" Value="2"/>
 <DataValueMember Name="Motor_Lock_Timeout_Motor_A" DataType="SINT" Radix="Decimal" Value="1"/>
 <DataValueMember Name="Motor_Lock_Timeout_Motor_B" DataType="SINT" Radix="Decimal" Value="1"/>
 <DataValueMember Name="Servo_Brake_Current_Limit_Motor_A" DataType="SINT" Radix="Decimal" Value="10"/>
@@ -81,14 +82,14 @@
 <DataValueMember Name="PCB_Thermal_Alarm_Clear_MotorA" DataType="SINT" Radix="Decimal" Value="9"/>
 <DataValueMember Name="PCB_Thermal_Alarm_Set_MotorB" DataType="SINT" Radix="Decimal" Value="10"/>
 <DataValueMember Name="PCB_Thermal_Alarm_Clear_MotorB" DataType="SINT" Radix="Decimal" Value="9"/>
-<DataValueMember Name="Roller_Speed1_MotorA" DataType="INT" Radix="Decimal" Value="5054"/>
-<DataValueMember Name="Roller_Speed2_MotorA" DataType="INT" Radix="Decimal" Value="3791"/>
-<DataValueMember Name="Roller_Speed3_MotorA" DataType="INT" Radix="Decimal" Value="2527"/>
-<DataValueMember Name="Roller_Speed4_MotorA" DataType="INT" Radix="Decimal" Value="1263"/>
-<DataValueMember Name="Roller_Speed1_MotorB" DataType="INT" Radix="Decimal" Value="5054"/>
-<DataValueMember Name="Roller_Speed2_MotorB" DataType="INT" Radix="Decimal" Value="3791"/>
-<DataValueMember Name="Roller_Speed3_MotorB" DataType="INT" Radix="Decimal" Value="2527"/>
-<DataValueMember Name="Roller_Speed4_MotorB" DataType="INT" Radix="Decimal" Value="1263"/>
+<DataValueMember Name="Roller_Speed1_MotorA" DataType="INT" Radix="Decimal" Value="2323"/>
+<DataValueMember Name="Roller_Speed2_MotorA" DataType="INT" Radix="Decimal" Value="2904"/>
+<DataValueMember Name="Roller_Speed3_MotorA" DataType="INT" Radix="Decimal" Value="3485"/>
+<DataValueMember Name="Roller_Speed4_MotorA" DataType="INT" Radix="Decimal" Value="4066"/>
+<DataValueMember Name="Roller_Speed1_MotorB" DataType="INT" Radix="Decimal" Value="2323"/>
+<DataValueMember Name="Roller_Speed2_MotorB" DataType="INT" Radix="Decimal" Value="2904"/>
+<DataValueMember Name="Roller_Speed3_MotorB" DataType="INT" Radix="Decimal" Value="3485"/>
+<DataValueMember Name="Roller_Speed4_MotorB" DataType="INT" Radix="Decimal" Value="4066"/>
 </Structure>
 </Data>
 </ConfigTag>
@@ -99,12 +100,12 @@
 <Structure DataType="ID:IBE03B:I:1">
 <DataValueMember Name="ConnectionFaulted" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Sensor_A" DataType="BOOL" Value="0"/>
-<DataValueMember Name="Sensor_B" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Sensor_B" DataType="BOOL" Value="1"/>
 <DataValueMember Name="Sensor_Alarm_A" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Sensor_Alarm_B" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Motor_A" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Motor_B" DataType="BOOL" Value="0"/>
-<DataValueMember Name="ErrorA_Low_Voltage" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ErrorA_Low_Voltage" DataType="BOOL" Value="1"/>
 <DataValueMember Name="ErrorA_Back_EMF" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorA_Motor_Thermal" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorA_Driver_Thermal" DataType="BOOL" Value="0"/>
@@ -112,7 +113,7 @@
 <DataValueMember Name="ErrorA_Disconnected" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorA_JAM" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorA_Sensor_TMR_JAM" DataType="BOOL" Value="0"/>
-<DataValueMember Name="ErrorB_Low_Voltage" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ErrorB_Low_Voltage" DataType="BOOL" Value="1"/>
 <DataValueMember Name="ErrorB_Back_EMF" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorB_Motor_Thermal" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorB_Driver_Thermal" DataType="BOOL" Value="0"/>
@@ -120,8 +121,8 @@
 <DataValueMember Name="ErrorB_Disconnected" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorB_JAM" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ErrorB_Sensor_TMR_JAM" DataType="BOOL" Value="0"/>
-<DataValueMember Name="Remote_IN1" DataType="BOOL" Value="0"/>
-<DataValueMember Name="Remote_IN2" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Remote_IN1" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Remote_IN2" DataType="BOOL" Value="1"/>
 <DataValueMember Name="Remote_IN3" DataType="BOOL" Value="0"/>
 <ArrayMember Name="D_InData" DataType="SINT" Dimensions="16" Radix="Binary">
 <Element Index="[0]" Value="2#0000_0000"/>
@@ -208,7 +209,7 @@
 </Connections>
 </Communications>
 <ExtendedProperties>
-<public><Vendor>Itoh Denki Co., Ltd.</Vendor><CatNum>IB-E03B</CatNum><SpeedUnitsStoreA>0</SpeedUnitsStoreA><SpeedUnitsStoreB>0</SpeedUnitsStoreB><AccelTimeCWStoreA>0</AccelTimeCWStoreA><DecelTimeCWStoreA>0</DecelTimeCWStoreA><ModeCWStoreA>0</ModeCWStoreA><AccelTimeCCWStoreA>0</AccelTimeCCWStoreA><DecelTimeCCWStoreA>0</DecelTimeCCWStoreA><ModeCCWStoreA>0</ModeCCWStoreA><AccelTimeCWStoreB>0</AccelTimeCWStoreB><DecelTimeCWStoreB>0</DecelTimeCWStoreB><ModeCWStoreB>0</ModeCWStoreB><AccelTimeCCWStoreB>0</AccelTimeCCWStoreB><DecelTimeCCWStoreB>0</DecelTimeCCWStoreB><ModeCCWStoreB>0</ModeCCWStoreB><ConfigID>200</ConfigID></public>
+<public><Vendor>Itoh Denki Co., Ltd.</Vendor><CatNum>IB-E03B</CatNum><SpeedUnitsStoreA>0</SpeedUnitsStoreA><SpeedUnitsStoreB>0</SpeedUnitsStoreB><AccelTimeCWStoreA>10</AccelTimeCWStoreA><DecelTimeCWStoreA>2</DecelTimeCWStoreA><ModeCWStoreA>0</ModeCWStoreA><AccelTimeCCWStoreA>10</AccelTimeCCWStoreA><DecelTimeCCWStoreA>2</DecelTimeCCWStoreA><ModeCCWStoreA>0</ModeCCWStoreA><AccelTimeCWStoreB>10</AccelTimeCWStoreB><DecelTimeCWStoreB>2</DecelTimeCWStoreB><ModeCWStoreB>0</ModeCWStoreB><AccelTimeCCWStoreB>10</AccelTimeCCWStoreB><DecelTimeCCWStoreB>2</DecelTimeCCWStoreB><ModeCCWStoreB>0</ModeCCWStoreB><ConfigID>200</ConfigID><ADDAVersion>1</ADDAVersion><RollerDiameterValueStoreA>1.9133</RollerDiameterValueStoreA><Speed1StepStoreA>100</Speed1StepStoreA><Speed2StepStoreA>125</Speed2StepStoreA><Speed3StepStoreA>150</Speed3StepStoreA><Speed4StepStoreA>175</Speed4StepStoreA><RollerDiameterValueStoreB>1.9133</RollerDiameterValueStoreB><Speed1StepStoreB>100</Speed1StepStoreB><Speed2StepStoreB>125</Speed2StepStoreB><Speed3StepStoreB>150</Speed3StepStoreB><Speed4StepStoreB>175</Speed4StepStoreB><GearRatioStoreA>11.64</GearRatioStoreA><GearRatioStoreB>11.64</GearRatioStoreB></public>
 </ExtendedProperties>
 </Module>
 </Modules>
